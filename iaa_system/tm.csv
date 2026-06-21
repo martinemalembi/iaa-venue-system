@@ -1,0 +1,54 @@
+module_name,module_code,venue_name,lecturer_name,groups,day,start_time,end_time,session_type
+Computer Maintenance/Principles of Computer Maintenance,,NYANGUMI C,"Miss Michaela Kibira, Mr. Nelson Mduma",ODA-IT I,monday,14:00,17:20,lecture
+Elements of Economics,,CH 1A,Ms. Hossana Edwin,ODA-IT I,tuesday,08:10,11:30,lecture
+Computer Networking,,NYANGUMI E,Mr. Nelson Lyimo,ODA-IT I,tuesday,11:40,15:00,lecture
+Computer Networking,,NYUMBU LAB,Mr. Nelson Lyimo,ODA-IT I,wednesday,08:10,11:30,practical
+Introduction to Accounts and Auditing,,CH 2,"Mr. Aidan Luvanda, Ms. Upendo Mpocholwa",ODA-IT I,thursday,08:10,11:30,lecture
+Introduction to Accounts and Auditing,,CH 2,Mr. Aidan Luvanda,ODA-IT I,thursday,11:40,15:00,tutorial
+Elements of Economics,,CH 1A,Ms. Hossana Edwin,ODA-IT I,friday,08:10,11:30,tutorial
+System Analysis and Design,,F4,Mr. Allen Mbise,ODCN I,monday,08:10,11:30,lecture
+Computer Maintenance/Principles of Computer Maintenance,,NYANGUMI C,"Miss Michaela Kibira, Mr. Nelson Mduma",ODCN I,monday,14:00,17:20,lecture
+Computer networks,,PGB 7,"Ms. Happiness Mkumbo, Ms. Sarah Mwaisumo",ODCN I,tuesday,08:10,11:30,lecture
+Computer networks,,NYATI LAB,"Ms. Happiness Mkumbo, Ms. Sarah Mwaisumo",ODCN I,tuesday,11:40,15:00,practical
+Computer Maintenance/Principles of Computer Maintenance,,DUMA LAB,"Miss Michaela Kibira, Mr. Nelson Mduma",ODCN I,wednesday,08:10,11:30,practical
+System Analysis and Design,,KIFARU LAB,Mr. Allen Mbise,ODCN I,wednesday,11:40,15:00,practical
+Computer Programming,,NYANGUMI C,Mr. Hamad Mtani,ODCN I,thursday,08:10,11:30,lecture
+Financial Planning and Budgeting / Fundamentals of Financial Planning and Budgeting,,CH 3,Mr. Wictory Chibunu,ODCN I,thursday,11:40,15:00,lecture
+Computer Programming,,NYUMBU LAB,Mr. Hamad Mtani,ODCN I,friday,08:10,11:30,practical
+Network Security,,F12,Mr. Ezra Fufu,ODCN II,monday,08:10,11:30,lecture
+Network Management and Administration,,KIFARU LAB,Mr. Nelson Mduma,ODCN II,tuesday,08:10,11:30,practical
+Network Security,,KIFARU LAB,Mr. Ezra Fufu,ODCN II,tuesday,11:40,15:00,practical
+Mobile Application Development,,F6,Mr. George Odongo,ODCN II,tuesday,15:10,18:30,lecture
+Social Networking and Publishing,,CR 12,Mr. Samwel Nyamanga,ODCN II,wednesday,08:10,11:30,lecture
+Project Work,,CH 5,"Mr. Allan Msolla, Ms. Jacquelline Mtui",ODCN II,wednesday,11:40,15:00,project_work
+Social Networking and Publishing,,SIMBA LAB,Mr. Samwel Nyamanga,ODCN II,thursday,08:10,11:30,practical
+Mobile Application Development,,NYATI LAB,Mr. George Odongo,ODCN II,friday,08:10,11:30,practical
+Network Management and Administration,,CR 11,Mr. Nelson Mduma,ODCN II,friday,11:40,15:00,lecture
+Computer Maintenance/Principles of Computer Maintenance,,NYANGUMI C,"Miss Michaela Kibira, Mr. Nelson Mduma",ODCS I,monday,14:00,17:20,lecture
+Computer networks,,PGB 7,"Ms. Happiness Mkumbo, Ms. Sarah Mwaisumo",ODCS I,tuesday,08:10,11:30,lecture
+Basic of Block Chain,,CR 11,Mr. Stanley Chibelenje,ODCS I,tuesday,11:40,15:00,lecture
+Computer networks,,NYATI LAB,"Ms. Happiness Mkumbo, Ms. Sarah Mwaisumo",ODCS I,tuesday,15:10,18:30,practical
+Basic of Block Chain,,SIMBA LAB,Mr. Stanley Chibelenje,ODCS I,wednesday,08:10,11:30,practical
+Computer Maintenance/Principles of Computer Maintenance,,DUMA LAB,"Miss Michaela Kibira, Mr. Nelson Mduma",ODCS I,wednesday,11:40,15:00,practical
+Computer Programming,,NYANGUMI C,Mr. Hamad Mtani,ODCS I,thursday,08:10,11:30,lecture
+Financial Planning and Budgeting / Fundamentals of Financial Planning and Budgeting,,CH 3,Mr. Wictory Chibunu,ODCS I,thursday,11:40,15:00,lecture
+Computer Programming,,NYUMBU LAB,Mr. Hamad Mtani,ODCS I,friday,08:10,11:30,practical
+Principles of Entrepreneurship,,NYANGUMI C,"Mr. Bundala Machiya, Ms. Catherine Muffui, Ms. Ester Mwamafupa",ODA IT II,monday,08:10,11:30,lecture
+Web Programming,,F4,Mr. Barnabas Manyahi,ODA IT II,monday,11:40,15:00,lecture
+Principles of Cost Accounting,,CH 6,"Mr. Honory Mkelemi, Mr. Samson Ndaturu",ODA IT II,tuesday,08:10,11:30,lecture
+Taxation,,CH 2,Mr. Sila Chalicha,ODA IT II,tuesday,11:40,15:00,lecture
+Fundament of Business Law/Business Law,,CH 2,Ms. Anna Mwamwezi,ODA IT II,tuesday,15:10,18:30,lecture
+Principles of Cost Accounting,,F 11,"Mr. Honory Mkelemi, Mr. Samson Ndaturu",ODA IT II,wednesday,08:10,11:30,tutorial
+Taxation,,CH 3,Mr. Sila Chalicha,ODA IT II,thursday,08:10,11:30,tutorial
+Fundament of Business Law/Business Law,,CH 2,Ms. Anna Mwamwezi,ODA IT II,thursday,11:40,15:00,tutorial
+Principles of Entrepreneurship,,NYANGUMI C,"Mr. Bundala Machiya, Ms. Catherine Muffui, Ms. Ester Mwamafupa",ODA IT II,friday,08:10,11:30,tutorial
+Web Programming,,SIMBA LAB,Mr. Barnabas Manyahi,ODA IT II,friday,11:40,15:00,practical
+Web Programming,,SIMBA LAB,Mr. Barnabas Manyahi,ODA IT II,friday,15:10,18:30,practical
+Customer Service,,CH 2,Mr. Fredrick Mwangela,ODA I,monday,08:10,11:30,lecture
+Introduction to Finance Principles,,CH 7,Mr. Bahati Gabriel,ODA I,monday,11:40,15:00,lecture
+Customer Service,,CH 2,Mr. Fredrick Mwangela,ODA I,tuesday,08:10,11:30,tutorial
+Elements of Economics,,CH 7,Mr. Daniel Moshi,ODA I,tuesday,11:40,15:00,lecture
+Introduction to Finance Principles,,CH 7,Mr. Bahati Gabriel,ODA I,wednesday,08:10,11:30,tutorial
+Introduction to Accounts and Auditing,,CH 2,"Mr. Aidan Luvanda, Ms. Upendo Mpocholwa",ODA I,thursday,08:10,11:30,lecture
+Introduction to Accounts and Auditing,,CH 2,Mr. Aidan Luvanda,ODA I,thursday,11:40,15:00,tutorial
+Elements of Economics,,CH 7,Mr. Daniel Moshi,ODA I,friday,08:10,11:30,tutorial

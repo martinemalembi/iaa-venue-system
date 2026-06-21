@@ -1,0 +1,67 @@
+name,building,capacity,venue_type,is_active
+CH1 A,Class Room Building,60,classroom,True
+CH1 B,Class Room Building,60,classroom,True
+CH2,Class Room Building,60,classroom,True
+CH3,Papa Building,60,classroom,True
+CH4 A,Papa Building,60,classroom,True
+CH4 B,Papa Building,60,classroom,True
+CH5,Class Room Building,60,classroom,True
+CH6,Class Room Building,60,classroom,True
+CH7,Papa Building,60,classroom,True
+CR11,Class Room Building,60,classroom,True
+CR12,Class Room Building,60,classroom,True
+CR13,Class Room Building,60,classroom,True
+F4,Extension Building,60,classroom,True
+F5,Extension Building,60,classroom,True
+F6,Extension Building,60,classroom,True
+F7,Extension Building,60,classroom,True
+F8,Extension Building,60,classroom,True
+F9,Extension Building,60,classroom,True
+F10,Extension Building,60,classroom,True
+F11,Extension Building,60,classroom,True
+F12,Extension Building,60,classroom,True
+F13,Extension Building,60,classroom,True
+F14,Extension Building,60,classroom,True
+F15,Extension Building,60,classroom,True
+F16,Extension Building,60,classroom,True
+F17,Extension Building,60,classroom,True
+F18,Extension Building,60,classroom,True
+F19,Extension Building,60,classroom,True
+F20,Extension Building,60,classroom,True
+F21,Extension Building,60,classroom,True
+F22,Extension Building,60,classroom,True
+PG 1,Postgraduate Building,60,classroom,True
+PG 2,Postgraduate Building,60,classroom,True
+PG 3,Postgraduate Building,60,classroom,True
+PG 4,Postgraduate Building,60,classroom,True
+PG 5,Postgraduate Building,60,classroom,True
+PG 6,Postgraduate Building,60,classroom,True
+PG 7,Postgraduate Building,60,classroom,True
+PG 10,Postgraduate Building,60,classroom,True
+PG 11,Postgraduate Building,60,classroom,True
+PG 12,Postgraduate Building,60,classroom,True
+PG 13,Postgraduate Building,60,classroom,True
+PG 14,Postgraduate Building,60,classroom,True
+PG 15,Postgraduate Building,60,classroom,True
+PG 16,Postgraduate Building,60,classroom,True
+PG 17,Postgraduate Building,60,classroom,True
+PG 18,Postgraduate Building,60,classroom,True
+PGB 1,Postgraduate Building,90,classroom,True
+PGB 2,Postgraduate Building,72,classroom,True
+PGB 3,Postgraduate Building,192,classroom,True
+PGB 4,Postgraduate Building,112,classroom,True
+PGB 5,Postgraduate Building,96,classroom,True
+PGB 6,Postgraduate Building,90,classroom,True
+PGB 7,Postgraduate Building,72,classroom,True
+PGB 8,Postgraduate Building,72,classroom,True
+PGB 9,Postgraduate Building,90,classroom,True
+PGB 10,Postgraduate Building,208,classroom,True
+NYATI LAB,Nyangumi Building,40,lab,True
+NYUMBU LAB,Nyangumi Building,40,lab,True
+KIFARU LAB,Nyangumi Building,40,lab,True
+SIMBA LAB,Nyangumi Building,40,lab,True
+DUMA LAB,Nyangumi Building,40,lab,True
+MBUNI LAB,Papa Building,40,lab,True
+NYANGUMI B,Nyangumi Building,60,classroom,True
+NYANGUMI C,Nyangumi Building,60,classroom,True
+NYANGUMI E,Nyangumi Building,60,classroom,True

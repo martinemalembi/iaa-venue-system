@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Welcome, {{ user.username }}! 👋</h1>
+        <p class="text-muted">Here's what's happening today</p>
+        <hr>
+
+        <!-- Quick Stats -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center bg-primary text-white">
+                    <div class="card-body">
+                        <h3>{{ venues.count }}</h3>
+                        <p>Total Venues</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-warning text-white">
+                    <div class="card-body">
+                        <h3>{{ pending_requests.count }}</h3>
+                        <p>Pending Requests</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-success text-white">
+                    <div class="card-body">
+                        <h3>0</h3>
+                        <p>Available Now</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-info text-white">
+                    <div class="card-body">
+                        <h3>0</h3>
+                        <p>Booked Today</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two columns -->
+        <div class="row">
+            <!-- Left column: Venues -->
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>📋 All Venues</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            {% for venue in venues %}
+                                <div class="col-md-4 mb-2">
+                                    <div class="venue-card p-2 border rounded">
+                                        <strong>{{ venue.name }}</strong>
+                                        <br>
+                                        <small class="text-muted">{{ venue.building }}</small>
+                                        <br>
+                                        <span class="badge bg-success">Free</span>
+                                    </div>
+                                </div>
+                            {% empty %}
+                                <p>No venues available.</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right column -->
+            <div class="col-md-4">
+                {% if user.profile.role == 'representative' or user.profile.role == 'lecturer' %}
+                    <!-- Pending Requests -->
+                    <div class="card">
+                        <div class="card-header bg-warning">
+                            <h5>⏳ Pending Requests</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if pending_requests %}
+                                {% for request in pending_requests %}
+                                    <div class="border-bottom mb-2 pb-2">
+                                        <strong>{{ request.venue.name }}</strong>
+                                        <br>
+                                        <small>{{ request.date }} {{ request.start_time|time:"H:i" }}</small>
+                                        <br>
+                                        <span class="badge bg-warning">Pending</span>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted">No pending requests.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Request History -->
+                    <div class="card mt-3">
+                        <div class="card-header bg-secondary text-white">
+                            <h5>📜 Recent History</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if request_history %}
+                                {% for req in request_history %}
+                                    <div class="border-bottom mb-2 pb-2 small">
+                                        {{ req.venue.name }} - 
+                                        <span class="badge bg-{% if req.status == 'approved' %}success{% elif req.status == 'rejected' %}danger{% else %}warning{% endif %}">
+                                            {{ req.status }}
+                                        </span>
+                                        <br>
+                                        <small class="text-muted">{{ req.date }}</small>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted">No history yet.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% else %}
+                    <!-- For students - show a helpful message -->
+                    <div class="card">
+                        <div class="card-header bg-info text-white">
+                            <h5>ℹ️ Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>You are logged in as a <strong>Student</strong>.</p>
+                            <p>Only <strong>Class Representatives (CRs)</strong> and <strong>Lecturers</strong> can request venues.</p>
+                            <p>If you are a CR, please contact the administrator to get your CR code.</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

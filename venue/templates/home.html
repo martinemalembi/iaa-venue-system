@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section with IAA Building Image -->
+<img src="{% static 'images/iaa_building.jpeg' %}" 
+     alt="IAA Campus" 
+     class="img-fluid w-100" 
+     style="height: 300px; object-fit: cover; width: 100%;">
+
+<div class="row">
+    <div class="col-12">
+        <!-- Quick Stats -->
+      
+            <!-- Quick Stats -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center bg-primary text-white">
+            <div class="card-body">
+                <h3>{{ total_venues }}</h3>
+                <p>Total Venues</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center bg-success text-white">
+            <div class="card-body">
+                <h3>{{ available_now }}</h3>
+                <p>Available Now</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center bg-warning text-white">
+            <div class="card-body">
+                <h3>{{ booked_today }}</h3>
+                <p>Booked Today</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!-- Venues List -->
+        <h3>All Venues</h3>
+        <div class="row">
+            {% for venue in venues %}
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100 {% if venue.venue_type == 'lab' %}border-warning{% endif %}">
+                        <div class="card-body">
+                            <h5>
+                                {% if venue.venue_type == 'lab' %}
+                                    💻
+                                {% elif venue.venue_type == 'hall' %}
+                                    🏛️
+                                {% else %}
+                                    📚
+                                {% endif %}
+                                {{ venue.name }}
+                            </h5>
+                            <p class="text-muted small">
+                                {{ venue.building }}<br>
+                                Capacity: {{ venue.capacity }}<br>
+                                Type: {{ venue.get_venue_type_display }}
+                            </p>
+                            {% if venue.is_active %}
+                                <span class="badge bg-success">✅ Available</span>
+                            {% else %}
+                                <span class="badge bg-danger">❌ Unavailable</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">No venues added yet. Please contact administrator.</div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if not user.is_authenticated %}
+            <div class="alert alert-info mt-4 text-center">
+                <h5>🔑 Login to request venues</h5>
+                <p>Students, Lecturers, and Representatives can request venues after logging in.</p>
+                <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
+                <a href="{% url 'register' %}" class="btn btn-outline-primary">Register</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

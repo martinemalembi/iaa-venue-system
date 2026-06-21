@@ -1,0 +1,114 @@
+module_name,module_code,venue_name,lecturer_name,groups,day,start_time,end_time,session_type
+Computer Maintenance/Principles of Computer Maintenance,,NYANGUMI C,"Miss Michaela Kibira, Mr. Nelson Mduma",,monday,14:00,17:20,lecture
+Elements of Economics,,PG 1,Ms. Hossana Edwin,,tuesday,08:10,11:30,lecture
+Computer Networking,,NYANGUMI E,Mr. Nelson Lyimo,,tuesday,11:40,15:00,lecture
+Computer Networking,,NYUMBU LAB,Mr. Nelson Lyimo,,wednesday,08:10,11:30,practical
+Introduction to Accounts and Auditing,,CH2,"Mr. Aidan Luvanda, Ms. Upendo Mpocholwa",,thursday,08:10,11:30,lecture
+Introduction to Accounts and Auditing,,CH2,Mr. Aidan Luvanda,,thursday,11:40,15:00,tutorial
+Elements of Economics,,PG 1,Ms. Hossana Edwin,,friday,08:10,11:30,tutorial
+System Analysis and Design,,F4,Mr. Allen Mbise,,monday,08:10,11:30,lecture
+Computer Maintenance/Principles of Computer Maintenance,,NYANGUMI C,"Miss Michaela Kibira, Mr. Nelson Mduma",,monday,14:00,17:20,lecture
+Computer networks,,PGB 7,"Ms. Happiness Mkumbo, Ms. Sarah Mwaisumo",,tuesday,08:10,11:30,lecture
+Computer networks,,NYATI LAB,"Ms. Happiness Mkumbo, Ms. Sarah Mwaisumo",,tuesday,11:40,15:00,practical
+Computer Maintenance/Principles of Computer Maintenance,,DUMA LAB,"Miss Michaela Kibira, Mr. Nelson Mduma",,wednesday,08:10,11:30,practical
+System Analysis and Design,,KIFARU LAB,Mr. Allen Mbise,,wednesday,11:40,15:00,practical
+Computer Programming,,NYANGUMI C,Mr. Hamad Mtani,,thursday,08:10,11:30,lecture
+Financial Planning and Budgeting / Fundamentals of Financial Planning and Budgeting,,CH 3,Mr. Wictory Chibunu,,thursday,11:40,15:00,lecture
+Computer Programming,,NYUMBU LAB,Mr. Hamad Mtani,,friday,08:10,11:30,practical
+Network Security,,F12,Mr. Ezra Fufu,,monday,08:10,11:30,lecture
+Network Management and Administration,,KIFARU LAB,Mr. Nelson Mduma,,tuesday,08:10,11:30,practical
+Network Security,,KIFARU LAB,Mr. Ezra Fufu,,tuesday,11:40,15:00,practical
+Mobile Application Development,,F6,Mr. George Odongo,,tuesday,15:10,18:30,lecture
+Social Networking and Publishing,,CR 12,Mr. Samwel Nyamanga,,wednesday,08:10,11:30,lecture
+Project Work,,CH 5,"Mr. Allan Msolla, Ms. Jacquelline Mtui",,wednesday,11:40,15:00,project
+Social Networking and Publishing,,SIMBA LAB,Mr. Samwel Nyamanga,,thursday,08:10,11:30,practical
+Mobile Application Development,,NYATI LAB,Mr. George Odongo,,friday,08:10,11:30,practical
+Network Management and Administration,,CR 11,Mr. Nelson Mduma,,friday,11:40,15:00,lecture
+Computer Maintenance/Principles of Computer Maintenance,,NYANGUMI C,"Miss Michaela Kibira, Mr. Nelson Mduma",,monday,14:00,17:20,lecture
+Computer networks,,PGB 7,"Ms. Happiness Mkumbo, Ms. Sarah Mwaisumo",,tuesday,08:10,11:30,lecture
+Basic of Block Chain,,CR 11,Mr. Stanley Chibelenje,,tuesday,11:40,15:00,lecture
+Computer networks,,NYATI LAB,"Ms. Happiness Mkumbo, Ms. Sarah Mwaisumo",,tuesday,15:10,18:30,practical
+Basic of Block Chain,,SIMBA LAB,Mr. Stanley Chibelenje,,wednesday,08:10,11:30,practical
+Computer Maintenance/Principles of Computer Maintenance,,DUMA LAB,"Miss Michaela Kibira, Mr. Nelson Mduma",,wednesday,11:40,15:00,practical
+Computer Programming,,NYANGUMI C,Mr. Hamad Mtani,,thursday,08:10,11:30,lecture
+Financial Planning and Budgeting / Fundamentals of Financial Planning and Budgeting,,CH 3,Mr. Wictory Chibunu,,thursday,11:40,15:00,lecture
+Computer Programming,,NYUMBU LAB,Mr. Hamad Mtani,,friday,08:10,11:30,practical
+Principles of Entrepreneurship,,NYANGUMI C,"Mr. Bundala Machiya, Ms. Catherine Muffui, Ms. Ester Mwamafupa",,monday,08:10,11:30,lecture
+Web Programming,,F4,Mr. Barnabas Manyahi,,monday,11:40,15:00,lecture
+Principles of Cost Accounting,,CH 6,"Mr. Honory Mkelemi, Mr. Samson Ndaturu",,tuesday,08:10,11:30,lecture
+Taxation,,CH2,Mr. Sila Chalicha,,tuesday,11:40,15:00,lecture
+Fundament of Business Law/Business Law,,CH2,Ms. Anna Mwamwezi,,tuesday,15:10,18:30,lecture
+Principles of Cost Accounting,,F 11,"Mr. Honory Mkelemi, Mr. Samson Ndaturu",,wednesday,08:10,11:30,tutorial
+Taxation,,CH 3,Mr. Sila Chalicha,,thursday,08:10,11:30,tutorial
+Fundament of Business Law/Business Law,,CH2,Ms. Anna Mwamwezi,,thursday,11:40,15:00,tutorial
+Principles of Entrepreneurship,,NYANGUMI C,"Mr. Bundala Machiya, Ms. Catherine Muffui, Ms. Ester Mwamafupa",,friday,08:10,11:30,tutorial
+Web Programming,,SIMBA LAB,Mr. Barnabas Manyahi,,friday,11:40,15:00,practical
+Web Programming,,SIMBA LAB,Mr. Barnabas Manyahi,,friday,15:10,18:30,practical
+Customer Service,,CH2,Mr. Fredrick Mwangela,,monday,08:10,11:30,lecture
+Introduction to Finance Principles,,CH 7,Mr. Bahati Gabriel,,monday,11:40,15:00,lecture
+Customer Service,,CH2,Mr. Fredrick Mwangela,,tuesday,08:10,11:30,tutorial
+Elements of Economics,,CH 7,Mr. Daniel Moshi,,tuesday,11:40,15:00,lecture
+Introduction to Finance Principles,,CH 7,Mr. Bahati Gabriel,,wednesday,08:10,11:30,tutorial
+Introduction to Accounts and Auditing,,CH2,"Mr. Aidan Luvanda, Ms. Upendo Mpocholwa",,thursday,08:10,11:30,lecture
+Introduction to Accounts and Auditing,,CH2,Mr. Aidan Luvanda,,thursday,11:40,15:00,tutorial
+Elements of Economics,,CH 7,Mr. Daniel Moshi,,friday,08:10,11:30,tutorial
+Fundamental of Managements,,Not Specified,Mr. Assenga Steven,,monday,08:10,11:30,lecture
+Principles of Entrepreneurship,,CH 6,"Ms. Hadija Charema, Mr. Bundala Machiya, Ms. Catherine Muffui",,monday,11:40,15:00,lecture
+Principles of Cost Accounting,,CH 6,"Mr. Honory Mkelemi, Mr. Samson Ndaturu",,tuesday,08:10,11:30,lecture
+Taxation,,CH2,Mr. Sila Chalicha,,tuesday,11:40,15:00,lecture
+Fundament of Business Law/Business Law,,CH2,Ms. Anna Mwamwezi,,tuesday,15:10,18:30,lecture
+Principles of Entrepreneurship,,CH 6,"Ms. Hadija Charema, Mr. Bundala Machiya, Ms. Catherine Muffui",,wednesday,08:10,11:30,tutorial
+Taxation,,CH 3,Mr. Sila Chalicha,,thursday,08:10,11:30,tutorial
+Fundament of Business Law/Business Law,,CH2,Ms. Anna Mwamwezi,,thursday,11:40,15:00,tutorial
+Fundamental of Managements,,CH 7,Mr. Assenga Steven,,friday,08:10,11:30,tutorial
+Principles of Cost Accounting,,CH4 A,"Mr. Honory Mkelemi, Mr. Samson Ndaturu",,friday,11:40,15:00,tutorial
+Principles of Auditing (M I),,PG 3,Ms. Mahadia Hussein,,monday,08:10,11:30,lecture
+Fundamentals of Financial Accounting (M I),,F14,Mr. Ally Mtupeni,,monday,11:40,15:00,lecture
+Principles of Banking Operations (M I),,F12,Ms. Aisaa Swai,,tuesday,08:10,11:30,lecture
+Principles of Auditing (M I),,PG 3,Ms. Mahadia Hussein,,tuesday,11:40,15:00,tutorial
+Fundamentals of Marketing (M I),,F17,Mr. Fredrick Mwangela,,tuesday,15:10,18:30,lecture
+Principles of Banking Operations (M I),,F12,Ms. Aisaa Swai,,wednesday,08:10,11:30,tutorial
+Fundamentals of Marketing (M I),,F9,Mr. Fredrick Mwangela,,wednesday,11:40,15:00,tutorial
+Fundamentals of Business Finance (M I),,F15,Mr. Hance Temba,,wednesday,15:10,18:30,lecture
+Fundamentals of Business Finance (M I),,F 11,Mr. Hance Temba,,thursday,08:10,11:30,tutorial
+Fundamentals of Financial Accounting (M I),,F15,Mr. Ally Mtupeni,,thursday,11:40,15:00,tutorial
+Customer Service,,CH2,Mr. Fredrick Mwangela,,monday,08:10,11:30,lecture
+Communication Skills and Office Practice / Supervisory and communication skills,,CH 7,"Ms. Sabina Heriel, Mr. Mkama Mjiga",,monday,11:40,15:00,lecture
+Customer Service,,CH2,Mr. Fredrick Mwangela,,tuesday,08:10,11:30,tutorial
+Supervisory Skills,,CH 7,Mr. Norbert Nyoni,,tuesday,11:40,15:00,lecture
+Fundamentals of Cost Accounting,,CH 7,"Mr. Ally Mtupeni, Mr. Deo Ugulumo",,wednesday,08:10,11:30,lecture
+Element of Public procurement,,CH2,"Ms. Winfrida Maro, Mr. Japhet Mbura",,wednesday,11:40,15:00,lecture
+Fundamentals of Cost Accounting,,F13,"Mr. Ally Mtupeni, Mr. Deo Ugulumo",,thursday,08:10,11:30,tutorial
+Element of Public procurement,,CH2,"Ms. Winfrida Maro, Mr. Japhet Mbura",,thursday,11:40,15:00,tutorial
+Supervisory Skills,,CH 7,Mr. Norbert Nyoni,,friday,08:10,11:30,tutorial
+Sales Management,,F13,Ms. Hadija Charema,,monday,07:00,10:20,tutorial
+Introduction to Principles of Management,,NYANGUMI B,Ms. Zainabu Nyamakato,,monday,10:30,13:50,lecture
+Principles of Economics,,CH 6,Ms. Hossana Edwin,,monday,14:00,17:20,tutorial
+Introduction to Principles of Management,,CH4 B,Ms. Zainabu Nyamakato,,tuesday,08:10,11:30,tutorial
+Principles of Entrepreneurship,,CH2,"Mr. Bundala Machiya, Ms. Catherine Muffui, Ms. Ester Mwamafupa",,tuesday,11:40,15:00,lecture
+Clearing and Forwarding,,PG 17,"Mr. Stephen Mayani, Mr. Stephen Wagara",,wednesday,08:10,11:30,lecture
+Principles of Economics,,CH 6,Ms. Hossana Edwin,,wednesday,11:40,15:00,lecture
+Clearing and Forwarding,,CH 6,"Mr. Stephen Mayani, Mr. Stephen Wagara",,thursday,08:10,11:30,tutorial
+Principles of Entrepreneurship,,CH 7,"Mr. Bundala Machiya, Ms. Catherine Muffui, Ms. Ester Mwamafupa",,thursday,11:40,15:00,tutorial
+Sales Management,,CH 7,Ms. Hadija Charema,,friday,08:10,11:30,lecture
+Sales Management,,F6,Ms. Hadija Charema,,friday,11:40,15:00,tutorial
+Communication Skills and Office Practice / Supervisory and communication skills,,CH 7,"Ms. Sabina Heriel, Mr. Mkama Mjiga",,monday,11:40,15:00,lecture
+Customer Service,,CH1 A,Mr. Fredrick Mwangela,,monday,15:10,18:30,tutorial
+Introductory comprehensive Chinese,,F5,PT,,tuesday,08:10,11:30,lecture
+Priciples of Accounts,,PGB 1,Mr. Deo Ugulumo,,tuesday,11:40,15:00,lecture
+Customer Service,,CH1 A,Mr. Fredrick Mwangela,,wednesday,08:10,11:30,tutorial
+Introductory comprehensive Chinese,,F4,PT,,wednesday,11:40,15:00,tutorial
+Element of Public procurement,,CH2,"Ms. Winfrida Maro, Mr. Japhet Mbura",,wednesday,15:10,18:30,lecture
+Element of Public procurement,,CH2,"Ms. Winfrida Maro, Mr. Japhet Mbura",,thursday,11:40,15:00,tutorial
+Customer Service,,CH2,Mr. Fredrick Mwangela,,friday,08:10,11:30,lecture
+Priciples of Accounts,,F5,Mr. Deo Ugulumo,,friday,11:40,15:00,tutorial
+Advanced Comprehensive Chinese,,F19,PT Chinese,,monday,08:10,11:30,lecture
+Introduction to chinese culture,,PGB 8,Ms. Rahil Nguruko,,monday,11:40,15:00,lecture
+Advanced Comprehensive Chinese,,F18,PT Chinese,,tuesday,08:10,11:30,tutorial
+Principles of Entrepreneurship,,CH2,"Mr. Bundala Machiya, Ms. Catherine Muffui, Ms. Ester Mwamafupa",,tuesday,11:40,15:00,lecture
+Clearing and Forwarding,,PG 17,"Mr. Stephen Mayani, Mr. Stephen Wagara",,wednesday,08:10,11:30,lecture
+Introduction to chinese culture,,PGB 8,Ms. Rahil Nguruko,,wednesday,11:40,15:00,tutorial
+Clearing and Forwarding,,CH 6,"Mr. Stephen Mayani, Mr. Stephen Wagara",,thursday,08:10,11:30,tutorial
+Principles of Entrepreneurship,,CH 7,"Mr. Bundala Machiya, Ms. Catherine Muffui, Ms. Ester Mwamafupa",,thursday,11:40,15:00,tutorial
+Sales Management,,CH 7,Ms. Hadija Charema,,friday,08:10,11:30,lecture
+Sales Management,,F6,Ms. Hadija Charema,,friday,11:40,15:00,tutorial

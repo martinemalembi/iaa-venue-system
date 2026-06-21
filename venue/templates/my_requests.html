@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>📋 My Requests</h1>
+        <p class="text-muted">View and manage all your venue requests</p>
+        <hr>
+
+        <!-- Stats -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center bg-primary text-white">
+                    <div class="card-body">
+                        <h3>{{ total }}</h3>
+                        <p>Total Requests</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-warning text-white">
+                    <div class="card-body">
+                        <h3>{{ pending.count }}</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-success text-white">
+                    <div class="card-body">
+                        <h3>{{ approved.count }}</h3>
+                        <p>Approved</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-danger text-white">
+                    <div class="card-body">
+                        <h3>{{ rejected.count }}</h3>
+                        <p>Rejected</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="btn-group mb-3" role="group">
+            <button class="btn btn-outline-primary active" onclick="filterRequests('all')">All</button>
+            <button class="btn btn-outline-warning" onclick="filterRequests('pending')">Pending</button>
+            <button class="btn btn-outline-success" onclick="filterRequests('approved')">Approved</button>
+            <button class="btn btn-outline-danger" onclick="filterRequests('rejected')">Rejected</button>
+        </div>
+
+        <!-- Requests List -->
+        <div class="card">
+            <div class="card-header">
+                <h5>Your Requests</h5>
+            </div>
+            <div class="card-body">
+                {% if all_requests %}
+                    <div class="table-responsive">
+                        <table class="table" id="requestsTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Venue</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for req in all_requests %}
+                                    <tr class="request-row" data-status="{{ req.status }}">
+                                        <td>{{ forloop.counter }}</td>
+                                        <td><strong>{{ req.venue.name }}</strong></td>
+                                        <td>{{ req.date }}</td>
+                                        <td>{{ req.start_time|time:"H:i" }} - {{ req.end_time|time:"H:i" }}</td>
+                                        <td>{{ req.get_request_type_display }}</td>
+                                        <td>
+                                            <span class="badge bg-{% if req.status == 'approved' %}success{% elif req.status == 'rejected' %}danger{% else %}warning{% endif %}">
+                                                {{ req.status|title }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            {% if req.status == 'pending' or req.status == 'approved' %}
+                                                <a href="{% url 'cancel_request' req.id %}" 
+                                                   class="btn btn-danger btn-sm"
+                                                   onclick="return confirm('Are you sure you want to cancel this request?')">
+                                                   ❌ Cancel
+                                                </a>
+                                            {% else %}
+                                                <span class="text-muted">No action</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">You haven't made any requests yet.</p>
+                    <div class="text-center">
+                        <a href="{% url 'request_venue' %}" class="btn btn-primary">Make a Request</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">⬅ Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterRequests(status) {
+        // Update active button
+        document.querySelectorAll('.btn-group .btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        // Show/hide rows
+        const rows = document.querySelectorAll('.request-row');
+        rows.forEach(row => {
+            if (status === 'all') {
+                row.style.display = '';
+            } else if (row.getAttribute('data-status') === status) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+{% endblock %}

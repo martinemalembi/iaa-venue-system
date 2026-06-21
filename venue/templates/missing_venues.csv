@@ -1,0 +1,9 @@
+name,building,capacity,venue_type,is_active
+CH 3,Papa Building,60,classroom,True
+CH 5,Class Room Building,60,classroom,True
+CH 6,Class Room Building,60,classroom,True
+CH 7,Papa Building,60,classroom,True
+CR 11,Class Room Building,60,classroom,True
+CR 12,Class Room Building,60,classroom,True
+F 11,Extension Building,60,classroom,True
+Not Specified,Unknown,0,other,True

@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>📅 Room Schedule</h1>
+        <p class="text-muted">View weekly schedule for any venue</p>
+        <hr>
+
+        <!-- Select Venue -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="GET" class="row g-3">
+                    <div class="col-md-4">
+                        <label for="venue" class="form-label">Select Venue</label>
+                        <select name="venue" id="venue" class="form-select">
+                            <option value="">-- Select a venue --</option>
+                            {% for venue in venues %}
+                                <option value="{{ venue.id }}" {% if selected_venue and selected_venue.id == venue.id %}selected{% endif %}>
+                                    {{ venue.name }} ({{ venue.building }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="week_start" class="form-label">Week Starting</label>
+                        <input type="date" name="week_start" id="week_start" class="form-control" value="{{ week_start|date:'Y-m-d' }}">
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">View Schedule</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if selected_venue %}
+            <!-- Week Navigation -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <a href="?venue={{ selected_venue.id }}&week_start={{ prev_week|date:'Y-m-d' }}" class="btn btn-outline-secondary">⬅ Previous Week</a>
+                <h5 class="mb-0">{{ week_start|date:"M d, Y" }} - {{ week_end|date:"M d, Y" }}</h5>
+                <a href="?venue={{ selected_venue.id }}&week_start={{ next_week|date:'Y-m-d' }}" class="btn btn-outline-secondary">Next Week ➡</a>
+            </div>
+
+            <!-- Schedule Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h5>{{ selected_venue.name }} - Weekly Schedule</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 60px;">Time</th>
+                                    {% for day in days %}
+                                        <th style="min-width: 120px;">
+                                            {{ day.display }}
+                                        </th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for time_slot in time_slots %}
+                                    <tr>
+                                        <td><strong>{{ time_slot }}</strong></td>
+                                        {% for day_data in schedule_data %}
+                                            <td style="height: 40px; vertical-align: middle;">
+                                                {% with day=day_data.day entries=day_data.entries %}
+                                                    {% for entry in entries %}
+                                                        {% if entry.start == time_slot or entry.start < time_slot and entry.end > time_slot %}
+                                                            <div class="{% if entry.type == 'timetable' %}bg-primary text-white{% else %}bg-success text-white{% endif %} p-1 rounded small">
+                                                                <strong>{{ entry.module }}</strong>
+                                                                <br>
+                                                                <small>{{ entry.start }} - {{ entry.end }}</small>
+                                                                <br>
+                                                                <small>{% if entry.type == 'timetable' %}{{ entry.lecturer }}{% else %}{{ entry.lecturer }}{% endif %}</small>
+                                                            </div>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                {% endwith %}
+                                            </td>
+                                        {% endfor %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="mt-3">
+                <span class="badge bg-primary">📚 Timetable (Scheduled Class)</span>
+                <span class="badge bg-success">📋 Booking (CR/Lecturer Request)</span>
+                <span class="badge bg-light text-dark border">🟢 Free</span>
+            </div>
+
+        {% else %}
+            <div class="alert alert-info text-center">
+                <h5>👆 Select a venue to view its schedule</h5>
+                <p class="text-muted">Choose a venue from the dropdown above</p>
+            </div>
+        {% endif %}
+
+        <div class="mt-3">
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">⬅ Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

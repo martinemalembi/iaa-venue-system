@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="text-center mb-0">📝 Request a Venue</h4>
+            </div>
+            <div class="card-body">
+                {% if is_cr %}
+                    <div class="alert alert-info">
+                        <strong>💡 CR Detected:</strong> Enter your unique CR code below to auto-approve your request.
+                    </div>
+                {% elif is_lecturer %}
+                    <div class="alert alert-success">
+                        <strong>✅ Lecturer:</strong> Your requests will be auto-approved.
+                    </div>
+                {% endif %}
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-primary w-100">Submit Request</button>
+                </form>
+                <p class="text-center mt-3">
+                    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

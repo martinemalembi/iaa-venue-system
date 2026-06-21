@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>🛠️ Admin Dashboard</h1>
+        <p class="text-muted">System overview and quick actions</p>
+        <hr>
+
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center bg-primary text-white">
+                    <div class="card-body">
+                        <h3>{{ total_venues }}</h3>
+                        <p>Total Venues</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-success text-white">
+                    <div class="card-body">
+                        <h3>{{ total_timetable }}</h3>
+                        <p>Timetable Entries</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-info text-white">
+                    <div class="card-body">
+                        <h3>{{ total_users }}</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-warning text-white">
+                    <div class="card-body">
+                        <h3>{{ pending_requests }}</h3>
+                        <p>Pending Requests</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Request Stats -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card text-center bg-success text-white">
+                    <div class="card-body">
+                        <h3>{{ approved_requests }}</h3>
+                        <p>Approved Requests</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center bg-danger text-white">
+                    <div class="card-body">
+                        <h3>{{ rejected_requests }}</h3>
+                        <p>Rejected Requests</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center bg-secondary text-white">
+                    <div class="card-body">
+                        <h3>{{ total_requests }}</h3>
+                        <p>Total Requests</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>⚡ Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <a href="/secret-admin/venue/venue/add/" class="btn btn-primary w-100 mb-2">➕ Add Venue</a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="/secret-admin/venue/timetableentry/add/" class="btn btn-success w-100 mb-2">📅 Add Timetable</a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="/secret-admin/auth/user/add/" class="btn btn-info w-100 mb-2">👤 Add User</a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="/secret-admin/" class="btn btn-secondary w-100 mb-2">🔧 Admin Panel</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two columns -->
+        <div class="row">
+            <!-- Recent Logs -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h5>📜 Recent Activity Logs</h5>
+                    </div>
+                    <div class="card-body" style="max-height: 300px; overflow-y: auto;">
+                        {% if recent_logs %}
+                            {% for log in recent_logs %}
+                                <div class="border-bottom mb-2 pb-2 small">
+                                    <strong>{{ log.venue.name }}</strong>
+                                    <span class="badge bg-{% if log.action == 'approved' %}success{% elif log.action == 'rejected' %}danger{% elif log.action == 'requested' %}warning{% else %}secondary{% endif %}">
+                                        {{ log.get_action_display }}
+                                    </span>
+                                    <br>
+                                    <small class="text-muted">
+                                        {{ log.timestamp|date:"Y-m-d H:i" }} by {{ log.user.username|default:"System" }}
+                                    </small>
+                                    {% if log.details %}
+                                        <br>
+                                        <small class="text-muted">{{ log.details }}</small>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted">No logs yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Latest Requests -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5>📋 Latest Requests</h5>
+                    </div>
+                    <div class="card-body" style="max-height: 300px; overflow-y: auto;">
+                        {% if latest_requests %}
+                            {% for req in latest_requests %}
+                                <div class="border-bottom mb-2 pb-2 small">
+                                    <strong>{{ req.venue.name }}</strong>
+                                    <span class="badge bg-{% if req.status == 'approved' %}success{% elif req.status == 'rejected' %}danger{% else %}warning{% endif %}">
+                                        {{ req.status|title }}
+                                    </span>
+                                    <br>
+                                    <small class="text-muted">
+                                        {{ req.date }} {{ req.start_time|time:"H:i" }} by {{ req.requester.username }}
+                                    </small>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted">No requests yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">⬅ Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
