@@ -6,8 +6,18 @@ from django.contrib.auth.models import User
 from django.utils import timezone
 import csv
 import datetime
-from .models import Venue, TimetableEntry, VenueRequest, VenueLog
-from .forms import VenueRequestForm
+from .models import Venue, TimetableEntry, VenueRequest, VenueLog, Notification, ClassCancellation, UserProfile
+from .forms import VenueRequestForm, RegistrationForm
+
+def create_notification(user, title, message, notification_type='info', link=None):
+    """Create a notification for a user"""
+    Notification.objects.create(
+        user=user,
+        title=title,
+        message=message,
+        notification_type=notification_type,
+        link=link
+    )
 
 def home(request):
     """Home page - shows venue availability"""
@@ -19,16 +29,25 @@ def home(request):
     venues = Venue.objects.filter(is_active=True)
     total_venues = venues.count()
     
-    # Count available venues now
     available_now = 0
     for venue in venues:
-        occupied = TimetableEntry.objects.filter(
+        timetable_entries = TimetableEntry.objects.filter(
             venue=venue,
             day=current_day,
             start_time__lte=current_time,
             end_time__gte=current_time,
-            is_cancelled=False
-        ).exists()
+        )
+        
+        occupied = False
+        for entry in timetable_entries:
+            is_cancelled_today = ClassCancellation.objects.filter(
+                timetable_entry=entry,
+                cancelled_date=today_date,
+                is_uncancelled=False
+            ).exists()
+            if not is_cancelled_today:
+                occupied = True
+                break
         
         has_booking = VenueRequest.objects.filter(
             venue=venue,
@@ -41,7 +60,6 @@ def home(request):
         if not (occupied or has_booking):
             available_now += 1
     
-    # Count bookings for today
     booked_today = VenueRequest.objects.filter(
         date=today_date,
         status='approved'
@@ -54,21 +72,51 @@ def home(request):
         'booked_today': booked_today,
     }
     return render(request, 'home.html', context)
-
 def login_view(request):
-    """User login page with rate limiting"""
+    """User login page with account locking after 5 failed attempts"""
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
         
-        user = authenticate(request, username=username, password=password)
-        
-        if user is not None:
-            login(request, user)
-            messages.success(request, f'Welcome back, {user.username}!')
-            return redirect('home')
-        else:
-            messages.error(request, 'Invalid username or password. Please try again.')
+        try:
+            user = User.objects.get(username=username)
+            profile = user.profile
+            
+            # Check if account is locked
+            if profile.locked_until and timezone.now() < profile.locked_until:
+                remaining_minutes = int((profile.locked_until - timezone.now()).total_seconds() / 60)
+                messages.error(request, f'Account locked. Please try again in {remaining_minutes} minutes.')
+                return render(request, 'login.html')
+            
+            # Authenticate user
+            authenticated_user = authenticate(request, username=username, password=password)
+            
+            if authenticated_user is not None:
+                # Successful login - reset failed attempts
+                profile.failed_login_attempts = 0
+                profile.locked_until = None
+                profile.save()
+                
+                login(request, authenticated_user)
+                messages.success(request, f'Welcome back, {username}!')
+                return redirect('home')
+            else:
+                # Failed login - increment attempts
+                profile.failed_login_attempts += 1
+                
+                # Lock account after 5 failed attempts
+                if profile.failed_login_attempts >= 5:
+                    profile.locked_until = timezone.now() + timezone.timedelta(minutes=15)
+                    profile.save()
+                    messages.error(request, 'Account locked due to too many failed attempts. Try again in 15 minutes.')
+                else:
+                    remaining = 5 - profile.failed_login_attempts
+                    profile.save()
+                    messages.error(request, f'Invalid username or password. {remaining} attempts remaining before account lock.')
+                
+        except User.DoesNotExist:
+            # Don't reveal if user doesn't exist (security)
+            messages.error(request, 'Invalid username or password.')
     
     return render(request, 'login.html')
 
@@ -81,30 +129,19 @@ def logout_view(request):
 def register_view(request):
     """User registration page"""
     if request.method == 'POST':
-        username = request.POST.get('username')
-        email = request.POST.get('email')
-        password1 = request.POST.get('password1')
-        password2 = request.POST.get('password2')
-        
-        if password1 != password2:
-            messages.error(request, 'Passwords do not match!')
-            return render(request, 'register.html')
-        
-        if User.objects.filter(username=username).exists():
-            messages.error(request, 'Username already taken. Please choose another.')
-            return render(request, 'register.html')
-        
-        if User.objects.filter(email=email).exists():
-            messages.error(request, 'Email already registered.')
-            return render(request, 'register.html')
-        
-        user = User.objects.create_user(username=username, email=email, password=password1)
-        user.save()
-        
-        messages.success(request, 'Account created successfully! Please login.')
-        return redirect('login')
+        form = RegistrationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            messages.success(request, 'Account created successfully! Please login.')
+            return redirect('login')
+        else:
+            for field, errors in form.errors.items():
+                for error in errors:
+                    messages.error(request, f'{field}: {error}')
+    else:
+        form = RegistrationForm()
     
-    return render(request, 'register.html')
+    return render(request, 'register.html', {'form': form})
 
 @login_required
 def dashboard(request):
@@ -158,12 +195,12 @@ def request_venue(request):
                 day=request_date.strftime('%A').lower(),
                 start_time__lt=end_time,
                 end_time__gt=start_time,
-                is_cancelled=False
             ).exists()
             
+            today = datetime.date.today()
             request_conflict = VenueRequest.objects.filter(
                 venue=venue,
-                date=request_date,
+                date__gte=today,
                 start_time__lt=end_time,
                 end_time__gt=start_time,
                 status='approved'
@@ -197,6 +234,15 @@ def request_venue(request):
                     user=request.user,
                     details=f"Auto-approved request by {request.user.username} for {venue.name}"
                 )
+                
+                create_notification(
+                    user=request.user,
+                    title=f"✅ Request Auto-Approved: {venue.name}",
+                    message=f"Your request for {venue.name} on {request_date} at {start_time} has been auto-approved.",
+                    notification_type='success',
+                    link='/my-requests/'
+                )
+                
                 messages.success(request, f'Your request for {venue.name} has been AUTO-APPROVED!')
             else:
                 if is_cr and not is_valid_cr:
@@ -268,6 +314,14 @@ def approve_request(request, request_id):
         details=f"Approved lab request by {venue_request.requester.username} for {venue_request.venue.name}"
     )
     
+    create_notification(
+        user=venue_request.requester,
+        title=f"✅ Request Approved: {venue_request.venue.name}",
+        message=f"Your request for {venue_request.venue.name} on {venue_request.date} at {venue_request.start_time} has been approved.",
+        notification_type='success',
+        link='/my-requests/'
+    )
+    
     messages.success(request, f'Request for {venue_request.venue.name} has been APPROVED.')
     return redirect('lab_manager_dashboard')
 
@@ -296,38 +350,75 @@ def reject_request(request, request_id):
         details=f"Rejected lab request by {venue_request.requester.username} for {venue_request.venue.name}"
     )
     
+    create_notification(
+        user=venue_request.requester,
+        title=f"❌ Request Rejected: {venue_request.venue.name}",
+        message=f"Your request for {venue_request.venue.name} on {venue_request.date} at {venue_request.start_time} has been rejected.",
+        notification_type='danger',
+        link='/my-requests/'
+    )
+    
     messages.success(request, f'Request for {venue_request.venue.name} has been REJECTED.')
     return redirect('lab_manager_dashboard')
 
 @login_required
 def lecturer_dashboard(request):
-    """Dashboard for Lecturers - shows their scheduled classes"""
+    """Dashboard for Lecturers - shows ALL their scheduled classes with cancel options"""
     user = request.user
     
     if not hasattr(user, 'profile') or user.profile.role != 'lecturer':
         messages.error(request, 'You do not have permission to access this page.')
         return redirect('dashboard')
     
-    today = datetime.datetime.now().strftime('%A').lower()
+    today = datetime.date.today()
     
     lecturer_classes = TimetableEntry.objects.filter(
-        lecturer_name__icontains=user.username,
-        is_cancelled=False
+        lecturer_name__icontains=user.username
     ).order_by('day', 'start_time')
     
-    today_classes = lecturer_classes.filter(day=today)
+    all_classes = []
+    for entry in lecturer_classes:
+        is_cancelled_today = ClassCancellation.objects.filter(
+            timetable_entry=entry,
+            cancelled_date=today,
+            is_uncancelled=False
+        ).exists()
+        
+        future_cancellations = ClassCancellation.objects.filter(
+            timetable_entry=entry,
+            cancelled_date__gte=today,
+            is_uncancelled=False
+        ).order_by('cancelled_date')
+        
+        day_map = {'monday': 0, 'tuesday': 1, 'wednesday': 2, 'thursday': 3, 'friday': 4, 'saturday': 5, 'sunday': 6}
+        current_weekday = today.weekday()
+        target_weekday = day_map.get(entry.day, 0)
+        days_until = (target_weekday - current_weekday) % 7
+        if days_until == 0:
+            days_until = 7
+        next_date = today + datetime.timedelta(days=days_until)
+        
+        cancelled_dates = [c.cancelled_date.strftime('%Y-%m-%d') for c in future_cancellations]
+        
+        all_classes.append({
+            'entry': entry,
+            'is_cancelled_today': is_cancelled_today,
+            'future_cancellations': future_cancellations,
+            'cancelled_dates': cancelled_dates,
+            'next_date': next_date,
+        })
     
     context = {
         'lecturer': user,
-        'today_classes': today_classes,
-        'all_classes': lecturer_classes,
+        'all_classes': all_classes,
         'today': today,
+        'days': ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'],
     }
     return render(request, 'lecturer_dashboard.html', context)
 
 @login_required
 def release_room(request, entry_id):
-    """Release a room (lecturer cancels class)"""
+    """Release a room for a specific date (lecturer cancels class)"""
     timetable_entry = TimetableEntry.objects.get(id=entry_id)
     
     if not hasattr(request.user, 'profile') or request.user.profile.role != 'lecturer':
@@ -338,19 +429,99 @@ def release_room(request, entry_id):
         messages.error(request, 'You can only release your own classes.')
         return redirect('lecturer_dashboard')
     
-    timetable_entry.is_cancelled = True
-    timetable_entry.cancelled_by = request.user
-    timetable_entry.cancelled_at = timezone.now()
-    timetable_entry.save()
+    if request.method == 'POST':
+        cancel_date_str = request.POST.get('cancel_date')
+        if cancel_date_str:
+            try:
+                cancel_date = datetime.datetime.strptime(cancel_date_str, '%Y-%m-%d').date()
+            except ValueError:
+                messages.error(request, 'Invalid date format.')
+                return redirect('lecturer_dashboard')
+        else:
+            cancel_date = datetime.date.today()
+    else:
+        cancel_date = datetime.date.today()
+    
+    existing_cancellation = ClassCancellation.objects.filter(
+        timetable_entry=timetable_entry,
+        cancelled_date=cancel_date,
+        is_uncancelled=False
+    ).exists()
+    
+    if existing_cancellation:
+        messages.warning(request, f'This class is already cancelled for {cancel_date}.')
+        return redirect('lecturer_dashboard')
+    
+    ClassCancellation.objects.create(
+        timetable_entry=timetable_entry,
+        cancelled_date=cancel_date,
+        cancelled_by=request.user,
+        reason=request.POST.get('reason', 'Cancelled by lecturer')
+    )
     
     VenueLog.objects.create(
         venue=timetable_entry.venue,
         action='released',
         user=request.user,
-        details=f"Released {timetable_entry.venue.name} - Class: {timetable_entry.module_name} was cancelled"
+        details=f"Released {timetable_entry.venue.name} - Class: {timetable_entry.module_name} cancelled for {cancel_date}"
     )
     
-    messages.success(request, f'Room {timetable_entry.venue.name} has been RELEASED for {timetable_entry.module_name}.')
+    # Notify students
+    if timetable_entry.groups:
+        program = timetable_entry.groups.split(',')[0].strip()
+        students = UserProfile.objects.filter(program=program)
+        for student_profile in students:
+            create_notification(
+                user=student_profile.user,
+                title=f"❌ Class Cancelled: {timetable_entry.module_name}",
+                message=f"Your {timetable_entry.module_name} class on {cancel_date} at {timetable_entry.start_time} has been cancelled.",
+                notification_type='danger',
+                link='/student-schedule/'
+            )
+    
+    messages.success(request, f'Class "{timetable_entry.module_name}" has been CANCELLED for {cancel_date}.')
+    return redirect('lecturer_dashboard')
+
+@login_required
+def uncancel_room(request, cancellation_id):
+    """Un-cancel a class (restore a cancelled class)"""
+    cancellation = ClassCancellation.objects.get(id=cancellation_id)
+    timetable_entry = cancellation.timetable_entry
+    
+    if not hasattr(request.user, 'profile') or request.user.profile.role != 'lecturer':
+        messages.error(request, 'You do not have permission to un-cancel classes.')
+        return redirect('dashboard')
+    
+    if request.user.username not in timetable_entry.lecturer_name:
+        messages.error(request, 'You can only un-cancel your own classes.')
+        return redirect('lecturer_dashboard')
+    
+    cancellation.is_uncancelled = True
+    cancellation.uncancelled_at = timezone.now()
+    cancellation.uncancelled_by = request.user
+    cancellation.save()
+    
+    VenueLog.objects.create(
+        venue=timetable_entry.venue,
+        action='freed',
+        user=request.user,
+        details=f"Un-cancelled {timetable_entry.venue.name} - Class: {timetable_entry.module_name} restored for {cancellation.cancelled_date}"
+    )
+    
+    # Notify students that class is restored
+    if timetable_entry.groups:
+        program = timetable_entry.groups.split(',')[0].strip()
+        students = UserProfile.objects.filter(program=program)
+        for student_profile in students:
+            create_notification(
+                user=student_profile.user,
+                title=f"✅ Class Restored: {timetable_entry.module_name}",
+                message=f"Your {timetable_entry.module_name} class on {cancellation.cancelled_date} at {timetable_entry.start_time} has been RESTORED. It is no longer cancelled.",
+                notification_type='success',
+                link='/student-schedule/'
+            )
+    
+    messages.success(request, f'Class "{timetable_entry.module_name}" has been RESTORED for {cancellation.cancelled_date}.')
     return redirect('lecturer_dashboard')
 
 @login_required
@@ -359,23 +530,35 @@ def venue_availability(request):
     now = datetime.datetime.now()
     current_time = now.strftime('%H:%M:%S')
     current_day = now.strftime('%A').lower()
+    today_date = now.date()
     
     venues = Venue.objects.filter(is_active=True)
     
     venue_status = []
     
     for venue in venues:
-        occupied = TimetableEntry.objects.filter(
+        timetable_entries = TimetableEntry.objects.filter(
             venue=venue,
             day=current_day,
             start_time__lte=current_time,
             end_time__gte=current_time,
-            is_cancelled=False
-        ).exists()
+        )
+        
+        occupied = False
+        for entry in timetable_entries:
+            is_cancelled_today = ClassCancellation.objects.filter(
+                timetable_entry=entry,
+                cancelled_date=today_date,
+                is_uncancelled=False
+            ).exists()
+            
+            if not is_cancelled_today:
+                occupied = True
+                break
         
         has_booking = VenueRequest.objects.filter(
             venue=venue,
-            date=now.date(),
+            date=today_date,
             start_time__lte=current_time,
             end_time__gte=current_time,
             status='approved'
@@ -662,15 +845,19 @@ def room_schedule(request):
     if selected_venue:
         for day in days:
             day_entries = []
-            day_occupied = []
             
             timetable_entries = TimetableEntry.objects.filter(
                 venue=selected_venue,
                 day=day['name'],
-                is_cancelled=False
             ).order_by('start_time')
             
             for entry in timetable_entries:
+                is_cancelled = ClassCancellation.objects.filter(
+                    timetable_entry=entry,
+                    cancelled_date=day['date'],
+                    is_uncancelled=False
+                ).exists()
+                
                 day_entries.append({
                     'start': entry.start_time.strftime('%H:%M'),
                     'end': entry.end_time.strftime('%H:%M'),
@@ -678,6 +865,7 @@ def room_schedule(request):
                     'type': 'timetable',
                     'lecturer': entry.lecturer_name,
                     'groups': entry.groups,
+                    'is_cancelled': is_cancelled,
                 })
             
             requests = VenueRequest.objects.filter(
@@ -694,12 +882,12 @@ def room_schedule(request):
                     'type': 'booking',
                     'lecturer': req.requester.username,
                     'groups': '',
+                    'is_cancelled': False,
                 })
             
             schedule_data.append({
                 'day': day,
                 'entries': day_entries,
-                'occupied_slots': day_occupied,
             })
     
     prev_week = week_start - datetime.timedelta(days=7)
@@ -717,3 +905,55 @@ def room_schedule(request):
         'days': days,
     }
     return render(request, 'room_schedule.html', context)
+
+@login_required
+def student_schedule(request):
+    """View for students to see their personal timetable"""
+    user = request.user
+    
+    student_program = None
+    if hasattr(user, 'profile'):
+        student_program = user.profile.program
+    
+    if not student_program:
+        entries = TimetableEntry.objects.filter().order_by('day', 'start_time')
+        context = {
+            'entries': entries,
+            'student_program': None,
+            'has_program': False,
+        }
+        return render(request, 'student_schedule.html', context)
+    
+    entries = TimetableEntry.objects.filter(
+        groups__icontains=student_program
+    ).order_by('day', 'start_time')
+    
+    context = {
+        'entries': entries,
+        'student_program': student_program,
+        'has_program': True,
+    }
+    return render(request, 'student_schedule.html', context)
+
+@login_required
+def notifications(request):
+    """View all notifications for the logged-in user"""
+    user = request.user
+    
+    all_notifications = Notification.objects.filter(user=user).order_by('-created_at')
+    
+    all_notifications.update(is_read=True)
+    
+    context = {
+        'notifications': all_notifications,
+        'total': all_notifications.count(),
+    }
+    return render(request, 'notifications.html', context)
+
+@login_required
+def mark_notification_read(request, notification_id):
+    """Mark a single notification as read"""
+    notification = Notification.objects.get(id=notification_id, user=request.user)
+    notification.is_read = True
+    notification.save()
+    return redirect('notifications')

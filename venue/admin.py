@@ -10,13 +10,11 @@ class VenueAdmin(admin.ModelAdmin):
     list_display = ['name', 'building', 'capacity', 'venue_type', 'is_active']
     list_filter = ['venue_type', 'is_active']
     search_fields = ['name', 'building']
-
 @admin.register(TimetableEntry)
 class TimetableEntryAdmin(admin.ModelAdmin):
-    list_display = ['module_name', 'venue', 'day', 'start_time', 'end_time', 'session_type', 'is_cancelled']
-    list_filter = ['day', 'session_type', 'is_cancelled']
+    list_display = ['module_name', 'venue', 'day', 'start_time', 'end_time', 'session_type']
+    list_filter = ['day', 'session_type']
     search_fields = ['module_name', 'module_code', 'lecturer_name', 'groups']
-    list_editable = ['is_cancelled']
 
 class VenueRequestAdmin(admin.ModelAdmin):
     list_display = ['requester', 'venue', 'date', 'start_time', 'end_time', 'status']

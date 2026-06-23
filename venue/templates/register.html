@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load crispy_forms_tags %}
 
 {% block content %}
 <div class="row">
@@ -10,25 +11,8 @@
             <div class="card-body">
                 <form method="POST">
                     {% csrf_token %}
-                    <div class="mb-3">
-                        <label for="username" class="form-label">Username</label>
-                        <input type="text" class="form-control" id="username" name="username" required placeholder="Choose a username">
-                        <small class="text-muted">Use your registration number (e.g., BCSE-01-0473-2025)</small>
-                    </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="email" name="email" required placeholder="Enter your email">
-                    </div>
-                    <div class="mb-3">
-                        <label for="password1" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password1" name="password1" required placeholder="Create a password">
-                    </div>
-                    <div class="mb-3">
-    <label for="password1" class="form-label">Password</label>
-    <input type="password" class="form-control" id="password1" name="password1" required placeholder="Create a password">
-    <small class="text-muted">Password must be at least 8 characters long.</small>
-</div>
-                    <button type="submit" class="btn btn-success w-100">Register</button>
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-success w-100 mt-3">Register</button>
                 </form>
                 <p class="text-center mt-3">
                     Already have an account? <a href="{% url 'login' %}">Login here</a>

@@ -4,7 +4,7 @@
 <div class="row">
     <div class="col-12">
         <h1>👨‍🏫 Lecturer Dashboard</h1>
-        <p class="text-muted">Manage your scheduled classes</p>
+        <p class="text-muted">Manage your scheduled classes - cancel or restore any class</p>
         <hr>
 
         <!-- Stats -->
@@ -12,82 +12,38 @@
             <div class="col-md-6">
                 <div class="card text-center bg-primary text-white">
                     <div class="card-body">
-                        <h3>{{ today_classes.count }}</h3>
-                        <p>Today's Classes</p>
+                        <h3>{{ all_classes|length }}</h3>
+                        <p>Total Classes</p>
                     </div>
                 </div>
             </div>
             <div class="col-md-6">
-                <div class="card text-center bg-info text-white">
+                <div class="card text-center bg-danger text-white">
                     <div class="card-body">
-                        <h3>{{ all_classes.count }}</h3>
-                        <p>Total Scheduled Classes</p>
+                        <h3>
+                            {% with cancelled_count=0 %}
+                                {% for class in all_classes %}
+                                    {% if class.is_cancelled_today %}
+                                        {% with cancelled_count=cancelled_count|add:1 %}{% endwith %}
+                                    {% endif %}
+                                {% endfor %}
+                                {{ cancelled_count }}
+                            {% endwith %}
+                        </h3>
+                        <p>Cancelled Today</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Today's Classes -->
+        <!-- All Classes -->
         <div class="card">
             <div class="card-header bg-primary text-white">
-                <h5>📅 Today's Classes ({{ today }})</h5>
-            </div>
-            <div class="card-body">
-                {% if today_classes %}
-                    <div class="table-responsive">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Time</th>
-                                    <th>Module</th>
-                                    <th>Venue</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for class in today_classes %}
-                                    <tr>
-                                        <td>{{ class.start_time|time:"H:i" }} - {{ class.end_time|time:"H:i" }}</td>
-                                        <td>{{ class.module_name }}</td>
-                                        <td>{{ class.venue.name }}</td>
-                                        <td>
-                                            {% if class.is_cancelled %}
-                                                <span class="badge bg-danger">Cancelled</span>
-                                            {% else %}
-                                                <span class="badge bg-success">Active</span>
-                                            {% endif %}
-                                        </td>
-                                        <td>
-                                            {% if not class.is_cancelled %}
-                                                <a href="{% url 'release_room' class.id %}" 
-                                                   class="btn btn-warning btn-sm"
-                                                   onclick="return confirm('Are you sure you want to release this room?')">
-                                                   🚪 Release Room
-                                                </a>
-                                            {% else %}
-                                                <span class="text-muted">Released</span>
-                                            {% endif %}
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                {% else %}
-                    <p class="text-muted text-center">No classes scheduled for today.</p>
-                {% endif %}
-            </div>
-        </div>
-
-        <!-- All Classes -->
-        <div class="card mt-4">
-            <div class="card-header bg-secondary text-white">
                 <h5>📋 All Your Scheduled Classes</h5>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-sm">
+                    <table class="table table-bordered">
                         <thead>
                             <tr>
                                 <th>Day</th>
@@ -95,26 +51,123 @@
                                 <th>Module</th>
                                 <th>Venue</th>
                                 <th>Status</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             {% for class in all_classes %}
                                 <tr>
-                                    <td>{{ class.day|title }}</td>
-                                    <td>{{ class.start_time|time:"H:i" }} - {{ class.end_time|time:"H:i" }}</td>
-                                    <td>{{ class.module_name }}</td>
-                                    <td>{{ class.venue.name }}</td>
+                                    <td>{{ class.entry.day|title }}</td>
+                                    <td>{{ class.entry.start_time|time:"H:i" }} - {{ class.entry.end_time|time:"H:i" }}</td>
+                                    <td>{{ class.entry.module_name }}</td>
+                                    <td>{{ class.entry.venue.name }}</td>
                                     <td>
-                                        {% if class.is_cancelled %}
-                                            <span class="badge bg-danger">Cancelled</span>
+                                        {% if class.is_cancelled_today %}
+                                            <span class="badge bg-danger">Cancelled Today</span>
                                         {% else %}
                                             <span class="badge bg-success">Active</span>
+                                        {% endif %}
+                                        <br>
+                                        <small class="text-muted">
+                                            {% if class.cancelled_dates %}
+                                                <br>Cancelled: 
+                                                {% for date in class.cancelled_dates|slice:":3" %}
+                                                    <span class="badge bg-secondary">{{ date }}</span>
+                                                {% endfor %}
+                                                {% if class.cancelled_dates|length > 3 %}
+                                                    <span class="badge bg-secondary">+{{ class.cancelled_dates|length|add:"-3" }} more</span>
+                                                {% endif %}
+                                            {% endif %}
+                                        </small>
+                                    </td>
+                                    <td>
+                                        <!-- Cancel Button - opens modal -->
+                                        <button type="button" class="btn btn-warning btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#cancelModal{{ class.entry.id }}">
+                                            🚫 Cancel Class
+                                        </button>
+                                        
+                                        <!-- View Cancelled Dates Button -->
+                                        {% if class.cancelled_dates %}
+                                            <button type="button" class="btn btn-info btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#viewCancelledModal{{ class.entry.id }}">
+                                                📅 View Cancelled
+                                            </button>
+                                        {% endif %}
+                                        
+                                        <!-- Modal: Cancel Class -->
+                                        <div class="modal fade" id="cancelModal{{ class.entry.id }}" tabindex="-1">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <form method="POST" action="{% url 'release_room' class.entry.id %}">
+                                                        {% csrf_token %}
+                                                        <div class="modal-header bg-warning">
+                                                            <h5 class="modal-title">Cancel Class: {{ class.entry.module_name }}</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <p><strong>Class:</strong> {{ class.entry.module_name }}</p>
+                                                            <p><strong>Day:</strong> {{ class.entry.day|title }}</p>
+                                                            <p><strong>Time:</strong> {{ class.entry.start_time|time:"H:i" }} - {{ class.entry.end_time|time:"H:i" }}</p>
+                                                            <p><strong>Venue:</strong> {{ class.entry.venue.name }}</p>
+                                                            
+                                                            <div class="mb-3">
+                                                                <label for="cancel_date_{{ class.entry.id }}" class="form-label">Select Date to Cancel</label>
+                                                                <input type="date" class="form-control" id="cancel_date_{{ class.entry.id }}" name="cancel_date" value="{{ class.next_date|date:'Y-m-d' }}" min="{{ today|date:'Y-m-d' }}">
+                                                                <small class="text-muted">Select any future date (default: next occurrence)</small>
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="reason_{{ class.entry.id }}" class="form-label">Reason (optional)</label>
+                                                                <input type="text" class="form-control" id="reason_{{ class.entry.id }}" name="reason" placeholder="Why are you cancelling this class?">
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                            <button type="submit" class="btn btn-danger">Confirm Cancellation</button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Modal: View Cancelled Dates -->
+                                        {% if class.cancelled_dates %}
+                                            <div class="modal fade" id="viewCancelledModal{{ class.entry.id }}" tabindex="-1">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header bg-info text-white">
+                                                            <h5 class="modal-title">Cancelled Dates: {{ class.entry.module_name }}</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <p><strong>Class:</strong> {{ class.entry.module_name }}</p>
+                                                            <p><strong>Day:</strong> {{ class.entry.day|title }}</p>
+                                                            <p><strong>Time:</strong> {{ class.entry.start_time|time:"H:i" }} - {{ class.entry.end_time|time:"H:i" }}</p>
+                                                            <hr>
+                                                            <h6>Cancelled Dates:</h6>
+                                                            <ul class="list-group">
+                                                                {% for cancellation in class.future_cancellations %}
+                                                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                                        {{ cancellation.cancelled_date }}
+                                                                        {% if cancellation.cancelled_date >= today %}
+                                                                            <a href="{% url 'uncancel_room' cancellation.id %}" class="btn btn-success btn-sm" onclick="return confirm('Restore this class for {{ cancellation.cancelled_date }}?')">↩️ Restore</a>
+                                                                        {% endif %}
+                                                                    </li>
+                                                                {% empty %}
+                                                                    <li class="list-group-item text-muted">No cancelled dates.</li>
+                                                                {% endfor %}
+                                                            </ul>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         {% endif %}
                                     </td>
                                 </tr>
                             {% empty %}
                                 <tr>
-                                    <td colspan="5" class="text-center text-muted">No classes scheduled.</td>
+                                    <td colspan="6" class="text-center text-muted">No classes scheduled.</td>
                                 </tr>
                             {% endfor %}
                         </tbody>
